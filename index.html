@@ -5,18 +5,38 @@
 <meta name="referrer" content="no-referrer">
 <title>神犬奇遇记 · Doggy sarguzashtlari</title>
 <style>
-#gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:#faf6f0ee;overflow:auto;user-select:text}
-#gate[hidden]{display:none}
-#gate form{width:min(360px,100%);background:#fffcf5;border:1px solid #876e494d;border-radius:18px;padding:26px 24px;text-align:center;box-shadow:0 18px 50px #3b2a1626}
-#gate h2{margin:0;font:700 30px "Noto Serif SC","Songti SC",Georgia,serif;letter-spacing:4px}
-#gate p{margin:8px 0 16px;line-height:1.5}
-#gate label{display:block;font-weight:650;margin-bottom:6px}
-#gate input{width:100%;height:54px;border:1.5px solid #876e4980;border-radius:12px;background:#fff;color:#27231e;font:700 24px ui-monospace,Menlo,monospace;letter-spacing:6px;text-align:center;text-transform:uppercase}
-#gate input:focus{outline:3px solid #b47b23;outline-offset:2px}
-#gate button{width:100%;margin-top:12px;min-height:52px;background:#c83e2b;border-color:#a93121;color:#fff;font-size:18px}
-#gate button:hover{background:#b73524}#gate button:disabled{opacity:.6}
-#gate output{display:block;min-height:22px;margin-top:10px;color:#a62b1b;font-weight:600;line-height:1.4}
-#gate small{color:#6d6256}
+#gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:#faf6f0f2;overflow:auto;user-select:text}
+ #gate[hidden]{display:none}
+ #gate section{width:min(370px,100%);background:#fffcf5;border:1px solid #876e494d;border-radius:18px;padding:26px 24px;text-align:center;box-shadow:0 18px 50px #3b2a1626}
+ #gate h2{margin:0;font:700 30px "Noto Serif SC","Songti SC",Georgia,serif;letter-spacing:4px}
+ #gate p{margin:8px 0 14px;line-height:1.5}
+ #gate .go{display:grid;place-items:center;width:100%;margin-top:10px;min-height:52px;border-radius:13px;border:1px solid #a93121;background:#c83e2b;color:#fff;font-size:17px;font-weight:650;text-decoration:none}
+ #gate .go.two{background:#fff;color:#302923;border-color:#876e4980}
+ #gate .go:hover{filter:brightness(.95)}
+ #gate small{display:block;color:#6d6256;margin-top:14px;line-height:1.45}
+ .levels .shut,#panel .mapLevels .shut{color:#8d8071;background:#efe9df}
+ #panel .shopTabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:6px 0 10px}
+ #panel .shopTabs button{flex:1 0 auto;margin:0;padding:0 12px;min-height:40px;font-size:14px;width:auto}
+ #panel .fitting{display:flex;gap:12px;align-items:center;background:linear-gradient(#faecd5,#eddbc0);border-radius:14px;padding:6px 12px}
+ #panel .fitting canvas{width:46%;max-width:190px;aspect-ratio:1/1.06;flex-shrink:0}
+ #panel .fitting div{flex:1;min-width:0;text-align:center}
+ #panel .fitting b{display:block;font-size:17px;line-height:1.25}
+ #panel .fitting p{margin:6px 0;font-size:13px;line-height:1.4;color:#705b46}
+ #panel .fitting button{margin:4px 0 0;min-height:46px;font-size:15px;padding:0 6px}
+ #panel .suits.shop{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+ #panel .suits.shop button{padding:5px 2px 7px;gap:2px;font-size:12.5px;line-height:1.2;justify-content:flex-start}
+ #panel .suits.shop canvas{width:74px;height:78px}
+ #panel .suits.shop .no canvas{opacity:.55}
+ #panel .goal{text-align:left;font-size:14px;margin:12px 0}
+ #panel .goal progress{display:block;accent-color:#b53423;width:100%;height:10px;margin-top:5px}
+ #panel .rank{display:flex;gap:9px;padding:9px 10px;border-bottom:1px solid #a68a6533;font-size:15px;text-align:left}
+ #panel .rank i{width:26px;font-style:normal;text-align:center}#panel .rank span{flex:1;overflow-wrap:anywhere}#panel .rank.me{background:#fce1cb;border-radius:10px;font-weight:650}
+ #panel .board{max-height:42vh;overflow:auto}
+ #panel select.in,#panel input.in{width:100%;min-height:46px;border:1px solid #876e4980;border-radius:11px;background:#fff;color:#302923;font-size:16px;padding:0 10px;margin:4px 0 8px}
+ #panel label.f{display:block;text-align:left;font-size:13px;color:#705b46}
+ #panel .link{background:none;border:0;min-height:36px;font-size:13px;color:#705b46;text-decoration:underline}
+ #panel canvas{position:static;display:block;inset:auto}
+ #dock .rankIcon{stroke-width:1.7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#faf6f0;color:#27231e;font:16px system-ui,sans-serif;overflow:hidden;user-select:none}
 canvas{position:fixed;inset:0;touch-action:none}
@@ -265,7 +285,8 @@ body.night :is(#hud,#activeScope){color:#fff6e0}body.night #life{color:#ff8a70}b
 <nav id="dock" aria-label="Doggy sarguzashtlari">
 <button id="atlas"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Xarita</button>
 <button id="errors"><svg viewBox="0 0 24 24"><path d="M6 3h14v18H6q-3 0-3-3V6q0-3 3-3zM3 18q0-2 3-2h14M9 7l5 5m0-5-5 5"/></svg>Xatolar<span id="badge" hidden></span></button>
-<button id="closet"><svg viewBox="0 0 24 24"><path d="M8 3Q12 10 16 3l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/></svg>Liboslar</button>
+<button id="closet"><svg viewBox="0 0 24 24"><path d="M8 3Q12 10 16 3l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/></svg>Do‘kon</button>
+<button id="ranks"><svg class="rankIcon" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></svg>Reyting</button>
 </nav>
 <header><div id="brand"><svg viewBox="0 0 32 32"><ellipse cx="5" cy="13" rx="3" ry="4"/><ellipse cx="12" cy="7" rx="3" ry="4"/><ellipse cx="21" cy="7" rx="3" ry="4"/><ellipse cx="27" cy="13" rx="3" ry="4"/><path d="M6 25Q6 21 13 15Q16 12 19 15Q32 28 21 28L16 27 11 28Q6 29 6 25Z"/></svg><div>Doggy <strong>sarguzashtlari</strong><small lang="zh">神犬奇遇记</small></div></div><button id="goBack" aria-label="Orqaga" title="Bosh menyuga qaytish"><span>‹</span> Orqaga</button>
 <div id="record"><svg viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></svg>Rekord <span id="best"></span></div>
@@ -285,7 +306,7 @@ body.night :is(#hud,#activeScope){color:#fff6e0}body.night #life{color:#ff8a70}b
 </div></main>
 <div id="prompt" aria-live="polite" hidden></div>
 <section id="stage" hidden><div id="board"></div></section><dialog id="modal"><article id="panel"></article></dialog>
-<div id="gate"><form autocomplete="off"><h2>神犬奇遇记</h2><p>O‘yin Konfutsiy instituti o‘quvchilari uchun. Laoshi Zhuli’dagi shaxsiy kodingiz bilan kiring.</p><label for="gcode">Shaxsiy kod</label><input id="gcode" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" required><button>Kirish</button><output id="gmsg" role="alert"></output><small>Kodni bilmasangiz, ustozingizdan so‘rang.</small></form></div>
+<div id="gate"><section><h2>神犬奇遇记</h2><div id="gbody"><p>Doggy yo‘lda…</p></div></section></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -342,10 +363,12 @@ $('browse').onclick=()=>{
  $('search').oninput=display;$('done').onclick=()=>$('modal').close();display()
 };
 function settings(){
+ if(prefs.level>=me2().lvl){prefs.level=me2().lvl-1;prefs.lesson=0}
  sources();
  setMyth();refreshDog();
  document.querySelectorAll('.levels button').forEach((b,i)=>{
- b.setAttribute('aria-pressed',i===prefs.level);b.onclick=()=>{if(prefs.level!==i)prefs.lesson=0;prefs.level=i;settings()}});
+ const shut=i>=me2().lvl;b.classList.toggle('shut',shut);b.textContent=(shut?'🔒 ':'HSK ')+(i+1);b.setAttribute('aria-label','HSK '+(i+1)+(shut?', yopiq':''));
+  b.setAttribute('aria-pressed',i===prefs.level);b.onclick=()=>{if(shut)return lockedSheet(i+1);if(prefs.level!==i)prefs.lesson=0;prefs.level=i;settings()}});
  const locked2=prefs.grade===2&&prefs.game!==1;$('pin').disabled=locked2;$('pin').setAttribute('aria-checked',prefs.pin&&!locked2);
  [...$('diff').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===prefs.grade);b.onclick=()=>{prefs.grade=i;settings()}});
  $('audio').setAttribute('aria-pressed',!prefs.mute);
@@ -574,11 +597,55 @@ function sparkles(x,y,t,color,count=13){
  path('M0 -7L1 -1 5 0 1 1 0 7 -1 1 -5 0 -1 -1Z',i%3?color:'#fff6ba');c.restore()
  }c.restore()
 }
+// Accessories. Drawn in the same local coordinates as Doggy.
+let fitOn=null;
+const wornNow=()=>fitOn||journey.worn||['s'+journey.suit];
+function behind(has){
+ const s=Math.sin(time*2);
+ if(has('moon')){const g=c.createRadialGradient(0,-84,50,0,-84,92);g.addColorStop(0,'#fff1b8');g.addColorStop(1,'#fff1b800');dot(0,-84,92,g);dot(0,-84,66,'#f8e2a0');dot(0,-84,63,'#fff4cf');for(const [x,y,r] of [[-40,-112,8],[-30,-60,5],[44,-104,6],[38,-52,9],[8,-138,5]])dot(x,y,r,'#f1dda3')}
+ if(has('cloud')){for(const [x,y,k] of [[-52,2,1],[46,4,.9],[0,9,1.15]]){c.save();c.translate(x+s*3*k,y);c.scale(k,k);shape('M-34 6Q-46 -6 -28 -10Q-22 -24 -7 -15Q6 -26 16 -12Q36 -14 33 4Q30 12 14 9Q-4 16 -34 6Z','#fdf6e2',2);path('M-20 0Q-14 -10 -6 -3T-14 4M8 1Q14 -8 21 -2T14 5','#d29a45',2);c.restore()}
+  for(let i=0;i<6;i++){const a=time*.8+i*1.05;c.globalAlpha=.5+.5*Math.sin(a*2.4);dot(74*Math.cos(a),-64+58*Math.sin(a),2.4,gold)}c.globalAlpha=1}
+ if(has('lantern'))for(const k of [-1,1]){c.save();c.translate(k*66,-134);c.rotate(Math.sin(time*1.8+k)*.12);path('M0 -16V0','#7a4a22',2);oval(0,13,15,13,'#d8392b',2.4);path('M0 0V26M-8 2Q-12 13 -8 24M8 2Q12 13 8 24','#f3b845',1.3);shape('M-7 -1H7V3H-7ZM-7 23H7V27H-7Z',gold,1.2);path('M-3 28v11M0 28v14M3 28v11','#d8392b',1.8);c.restore()}
+ if(has('wings'))for(const k of [-1,1]){c.save();c.translate(k*20,-52);c.scale(k,1);c.rotate(-.12+s*.09);
+  for(const [a,l,col] of [[.42,46,'#c8302a'],[.14,58,'#e5642c'],[-.16,66,'#f29a33'],[-.48,66,'#ffc85a']]){c.save();c.rotate(a);shape('M0 -6Q'+l*.55+' -20 '+l+' -2Q'+l*.6+' 13 0 8Z',col,2.2);path('M8 1Q'+l*.5+' -5 '+(l-10)+' -1','#fff2c4',1.3);c.restore()}c.restore()}
+ if(has('cape')){shape('M-19 -66Q-50 -42 -'+(56+s*4)+' 0Q-34 -9 -20 1Q-2 -8 14 1Q30 -9 '+(50+s*3)+' 0Q46 -42 19 -66Z','#b72a2f',3);path('M-'+(50+s*4)+' -5Q-33 -14 -19 -5Q-2 -13 14 -5Q30 -14 '+(45+s*3)+' -5',gold,2.4)}
+ if(has('gourd')){c.save();c.translate(-41,-40);c.rotate(-.32+s*.03);path('M0 -26q2 -8 8 -9','#5d7c39',4);oval(0,-15,9.5,9.5,'#d99a3d',2.6);oval(0,6,15,14.5,'#e2a945',2.6);path('M-9 -5H9','#c93527',5);path('M8 -5q9 4 6 14M8 -5q12 0 13 9','#c93527',2.4);dot(-5,1,3,'#fff0c266');c.restore()}
+ if(has('dragon')){const b=Math.sin(time*2.6)*4;c.save();c.translate(-62,-112+b);c.scale(.95,.95);
+  path('M-4 6Q-28 16 -18 34T8 48Q18 58 4 68',edge,17);path('M-4 6Q-28 16 -18 34T8 48Q18 58 4 68','#3f9a74',12.5);path('M-4 8Q-24 17 -15 33T9 47','#f0cf72',3);
+  shape('M4 68L-8 79 0 66Z','#e8602c',1.6);shape('M-22 14L-33 10 -25 22ZM-21 32L-32 36 -17 40Z','#e8602c',1.6);
+  path('M-10 -16L-17 -32M6 -17L9 -33','#a8702a',4);shape('M-20 -6Q-19 -21 0 -21Q20 -20 21 -5Q25 3 18 8Q2 15 -12 9Q-22 4 -20 -6Z','#48ab82',2.6);oval(12,3,9,5.5,'#bfe4c4',1.4);oval(-5,-7,3,3.6,edge);oval(9,-8,3,3.6,edge);dot(-4,-8,1,'#fff');dot(10,-9,1,'#fff');dot(9,1.5,1,edge);dot(15,1.5,1,edge);
+  path('M20 2Q31 0 33 -9M-17 5Q-27 6 -30 -2','#f0cf72',2);c.restore()}
+}
+function around(has){
+ if(has('scarf')){path('M-27 -49Q0 -34 28 -49',edge,15);path('M-27 -49Q0 -34 28 -49','#cf332a',10.5);shape('M8 -43L23 -45 27 -15 13 -13Z','#cf332a',2.4);path('M12 -20L26 -22M11 -26L25 -28',gold,2.2);path('M15 -13v5M20 -14v5M25 -15v5','#cf332a',2)}
+ if(has('knot')){path('M-20 -52L0 -40 20 -52','#c62f28',3.4);c.save();c.translate(0,-30);c.rotate(Math.PI/4);for(const [x,y] of [[-9,0],[9,0],[0,-9],[0,9]])oval(x,y,4.4,4.4,'#fff0',0),path('M'+(x-4)+' '+y+'a4 4 0 1 0 8 0a4 4 0 1 0 -8 0','#c62f28',2.6);shape('M-8 -8H8V8H-8Z','#d8392b',2);path('M-3 -8V8M3 -8V8M-8 -3H8M-8 3H8',gold,1.2);c.restore();path('M-3 -16v13M0 -16v16M3 -16v13','#c62f28',2)}
+ if(has('medal')||has('star')){const st=has('star');path('M-20 -54L0 -34 20 -54',edge,8);path('M-20 -54L0 -34 20 -54',st?'#2f7f8c':'#c8342b',5);
+  if(st){shape('M0 -43L4.6 -32 16.5 -31 7.5 -23.5 10.3 -12 0 -18.4 -10.3 -12 -7.5 -23.5 -16.5 -31 -4.6 -32Z',gold,2.4);path('M0 -36L2.6 -29','#fff6cf',1.8)}
+  else{oval(0,-26,13,13,gold,2.6);dot(0,-26,9.5,'#ffdb7d');c.fillStyle='#a5521c';c.font='700 13px "Kaiti SC","KaiTi",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('福',0,-25.5)}}
+}
+function onHead(has){
+ if(has('specs')){for(const k of [-1,1]){c.beginPath();c.arc(k*17,0,11.5,0,tau);c.fillStyle='#e9f6ff55';c.fill();c.lineWidth=2.8;c.strokeStyle='#8a4f1d';c.stroke()}path('M-5.5 -1Q0 -5 5.5 -1M28 -2L40 -5M-28 -2L-42 -4','#8a4f1d',2.8)}
+ if(has('shades')){path('M-42 -6H40',edge,3);shape('M-31 -8H-4Q-4 9 -17 9Q-31 9 -31 -8ZM4 -8H31Q31 9 17 9Q4 9 4 -8Z','#23262e',2.2);path('M-26 -4L-19 4M9 -4L16 4','#ffffff8c',2.2)}
+ if(has('beard')){shape('M-15 20Q-13 46 1 58Q14 46 16 20Q0 33 -15 20Z','#f4f1ea',2);path('M-6 32Q-4 42 0 48M6 32Q5 41 1 48','#c9c0b2',1.4);path('M0 17Q-13 13 -21 23M0 17Q13 13 21 23',edge,5.4);path('M0 17Q-13 13 -21 23M0 17Q13 13 21 23','#f4f1ea',3.2)}
+ if(has('dou')){shape('M-55 -17Q-28 -30 -4 -60Q20 -30 48 -17Q-4 -30 -55 -17Z','#d8ad62',3);path('M-4 -57L-30 -24M-4 -57L-14 -26M-4 -57L6 -26M-4 -57L22 -24M-41 -20Q-4 -36 34 -20M-26 -33Q-4 -42 18 -33','#9b6f30',1.3);dot(-4,-59,3.6,red)}
+ if(has('tiger')){oval(-31,-44,8,8,'#e88f2e',2.6);oval(23,-44,8,8,'#e88f2e',2.6);oval(-31,-44,3.6,3.6,'#fbd9c0');oval(23,-44,3.6,3.6,'#fbd9c0');shape('M-43 -14Q-44 -52 -4 -53Q36 -52 35 -14Q-4 -30 -43 -14Z','#f0982f',3);path('M-10 -46h12M-9 -40h10M-10 -34h12M-4 -46v12',edge,2.4);path('M-37 -34l9 4M-39 -26l9 3M29 -34l-9 4M31 -26l-9 3',edge,2.6);path('M-41 -16Q-4 -31 33 -16','#fff3d6',4)}
+ if(has('crown')){shape('M-34 -23L-41 -50 -23 -40 -4 -64 15 -40 33 -50 26 -23Q-4 -34 -34 -23Z',gold,3);for(const [x,y,r] of [[-41,-51,3.4],[33,-51,3.4],[-4,-65,4.4]])oval(x,y,r,r,'#e8472f',1.5);oval(-4,-38,5.6,6.6,'#d5322c',1.8);dot(-21,-32,3,'#2f8f8a');dot(13,-32,3,'#2f8f8a');path('M-36 -22v11M-32 -23v14M24 -23v14M28 -22v11','#fff3d6',1.8)}
+ if(has('peony')){c.save();c.translate(25,-33);shape('M8 6Q22 4 24 16Q12 18 8 6ZM-8 8Q-20 8 -22 18Q-10 20 -8 8Z','#5a9a5c',1.8);for(let i=0;i<6;i++){c.save();c.rotate(i*tau/6);oval(0,-9.5,7.6,8.6,i%2?'#f07b9a':'#f79ab2',1.5);c.restore()}oval(0,0,7.6,7.6,'#e4547d',1.4);dot(0,0,3.4,gold);c.restore()}
+}
+// One still or animated Doggy on its own small canvas
+function fitting(el,items,t){
+ const k=devicePixelRatio>1?2:1,w=el.clientWidth||74,h=el.clientHeight||78;
+ if(el.width!==w*k||el.height!==h*k){el.width=w*k;el.height=h*k}
+ const keep=[c,time,mode,fitOn,moodAt,voiceStart];
+ c=el.getContext('2d');c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);time=t;mode='shop';fitOn=items;moodAt=-10;voiceStart=null;
+ try{const q=Math.min(w/186,h/194);pup(w/2+4*q,h-16*q,q,1,0,[[32,-30],[-32,-30]],()=>{})}finally{[c,time,mode,fitOn,moodAt,voiceStart]=keep}
+}
 function pup(x,y,scale,dir,tilt,hands,tool,look=0){
  c.save();c.translate(x,y);c.scale(scale*dir,scale);c.lineCap=c.lineJoin='round';
- const suit=journey.suit,palette=['#eba353',fur,fur,'#425466',fur],coat=palette[suit];
+ const on=wornNow(),suit=Math.max(0,+(on.find(x=>/^s\d$/.test(x))||'s0')[1]),has=x=>on.includes(x),hat=['dou','peony','tiger','crown'].some(has),palette=['#eba353',fur,fur,'#425466',fur],coat=palette[suit];
  const age=time-moodAt,happy=age<.85&&cheer,sad=age<.9&&!cheer;
  const bob=Math.sin(time*3.4)*1.3,swing=Math.sin(time*4.2)*.07;
+ behind(has);
  oval(-2,1,42,5,'#31201b40');
  // Curled tail, hind legs and tunic
  c.save();c.translate(-21,-25);c.rotate(swing+Math.sin(time*5.5)*.15+(happy?.28*Math.sin(age*19)*(1-age/.85):0));
@@ -607,6 +674,7 @@ function pup(x,y,scale,dir,tilt,hands,tool,look=0){
  path('M-24 -58L4 -43 24 -59M4 -43L-29 -21',gold,5)
  }
  if(suit===3)for(let j=0;j<5;j++)path('M'+(j*10-23)+' -25l-1 10',gold,1.5);
+ around(has);
  // The ear bases stay anchored while the tips follow the head.
  const bounce=happy?Math.sin(Math.min(1,age/.45)*Math.PI):0;
  const breath=Math.sin(time*3.1);
@@ -646,15 +714,16 @@ function pup(x,y,scale,dir,tilt,hands,tool,look=0){
  path('M-6 10Q-6 6 0 7L0 10L2 7Q8 6 6 10Q1 16 -6 10','#f18583');c.restore()
  }
  path(sad?'M-11 24Q0 16 11 24':'M-16 16Q-13 25 0 17Q13 25 16 16',edge,2.45);
- if(suit===2){
+ if(suit===2&&!hat){
  shape('M-24 -33V-43H24V-32Q0 -39 -24 -33','#25202b');
  shape('M-40 -44L0 -57 42 -45 0 -36Z','#343342');path('M35 -43v21',gold,2);dot(35,-20,3,gold)
- }else if(suit>=3){
+ }else if(suit>=3&&!hat){
  if(suit===3)shape('M0 -43Q-8 -71 -35 -49Q-22 -49 -10 -36Z',red,2);
  shape('M-33 -25Q-29 -50 0 -51Q28 -51 34 -25Z',suit===3?coat:red);
  shape('M-39 -30Q0 -45 39 -30L34 -19Q0 -29 -34 -19Z',edge);
  oval(1,-30,6,6,gold);if(suit===4)oval(0,-53,5,5,red,2)
  }
+ onHead(has);
  c.restore();c.restore();
  c.save();c.translate(x,y);c.scale(scale*dir,scale);c.lineJoin=c.lineCap='round';
  // The front paws follow the handles. Elbows flex as the grip moves.
@@ -821,7 +890,7 @@ function layout(reset=false){
 }
 function hud(){
  $('life').textContent='♥'.repeat(lives)+'♡'.repeat(Math.max(0,G().lives-lives));
- $('points').textContent=score+' ball';$('count').textContent=hits+'/9';$('combo').textContent='×'+Math.max(1,streak)
+ $('points').textContent=score+' ochko';$('count').textContent=hits+'/9';$('combo').textContent='×'+Math.max(1,streak)
 }
 function fitPrompt(){
  const el=$('prompt');
@@ -954,7 +1023,7 @@ function dialog(html){
 function results(win){
  const bestScore=prefs.game?prefs.records[prefs.game]:prefs.best;
  mode='results';
- dialog('<h2>'+(win?'G‘alaba!':'Qayta urinib ko‘ring')+'</h2><div class="roundScope">'+scopeTitle()+' · '+G().name+'</div><div class="stats"><div>Ball<strong>'+score+'</strong></div><div>Rekord<strong>'+bestScore+'</strong></div><div>Aniqlik<strong>'+Math.round(100*hits/Math.max(1,attempts))+'%</strong></div></div><div class="list">'+review.map((w,i)=>'<div class="row" '+((prefs.game>=2?!learnedThis.has(i):i>=hits)?'style="color:#b53022"':'')+'><b lang="zh">'+w.hanzi+'</b><span>'+w.pinyin+'</span><span>'+w.uz+'</span></div>').join('')+'</div><button class="primary" id="again">Yana o‘ynash</button><button id="back">Dars yoki darajani tanlash</button>');
+ dialog('<h2>'+(win?'G‘alaba!':'Qayta urinib ko‘ring')+'</h2><div class="roundScope">'+scopeTitle()+' · '+G().name+'</div><div class="stats"><div>Ochko<strong>'+score+'</strong></div><div>Rekord<strong>'+bestScore+'</strong></div><div>Aniqlik<strong>'+Math.round(100*hits/Math.max(1,attempts))+'%</strong></div></div><div class="list">'+review.map((w,i)=>'<div class="row" '+((prefs.game>=2?!learnedThis.has(i):i>=hits)?'style="color:#b53022"':'')+'><b lang="zh">'+w.hanzi+'</b><span>'+w.pinyin+'</span><span>'+w.uz+'</span></div>').join('')+'</div><button class="primary" id="again">Yana o‘ynash</button><button id="back">Dars yoki darajani tanlash</button>');
  resultPanel(win);$('again').onclick=launch;$('back').onclick=menu
 }
 function help(){
@@ -1037,6 +1106,8 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&!$('modal').open&&(isExtra()||mode==='play'))help()
 });
 function launch(){
+ if(prefs.level>=me2().lvl)return lockedSheet(prefs.level+1);
+ roundAt=Date.now();
  stopVoice();selectVoices();
  moodAt=poseAt=-10;charge=0;prevSide=1;
  enterJourney();
@@ -1051,7 +1122,7 @@ function launch(){
 }
 function extraHud(){
  $('life').textContent=!timed()?'♥'.repeat(lives)+'♡'.repeat(Math.max(0,G().lives-lives)):Math.ceil(seconds)+'s '+'♥'.repeat(lives);
- $('points').textContent=score+' ball';$('count').textContent=hits+'/'+goals[mode];$('combo').textContent='×'+Math.max(1,streak)
+ $('points').textContent=score+' ochko';$('count').textContent=hits+'/'+goals[mode];$('combo').textContent='×'+Math.max(1,streak)
 }
 function finishExtra(won){
  locked=true;if(won){prefs.wins++;sound('win')}save();
@@ -1772,7 +1843,7 @@ function showDog(id,cn,uz){
  $('dog').innerHTML='<div id="bubble"><b lang="zh">'+cn+'</b>'+uz+'</div>'+portrait(id);
 }
 function refreshDog(){
- $('wallet').textContent=journey.bones;$('days').textContent=dayNumber()-journey.last>1?0:journey.days;
+ $('wallet').textContent=S?.all?'∞':journey.bones;$('days').textContent=dayNumber()-journey.last>1?0:journey.days;
  const n=Object.keys(journey.mistakes).length;
  $('badge').hidden=!n;$('badge').textContent=n;
  if(mode!=='home')return;
@@ -1805,15 +1876,15 @@ function resultPanel(won){
  const accuracy=hits/Math.max(1,attempts),stars=won?Math.min(prefs.grade?3:2,accuracy===1?3:accuracy>=.8?2:1):0;
  if(won){
  roundBones=G().bones+(accuracy===1?1:0);
- if(journey.bonusDay!==dayNumber()){journey.bonusDay=dayNumber();bonus=3}
- journey.bones+=roundBones+bonus
+ bonus=0
  }
  const k=tripKey();journey.stars[k]=Math.max(stars,journey.stars[k]||0);save();
  const title=$('panel').querySelector('h2');
  const pool=bank(),done=pool.filter(w=>learned.has(w.id)).length;
  $('panel').querySelector('.stats').insertAdjacentHTML('afterend','<div class="mastery">O‘zlashtirish · '+done+' / '+pool.length+' ('+Math.round(100*done/pool.length)+'%)<progress value="'+done+'" max="'+pool.length+'"></progress></div>');
  title.insertAdjacentHTML('beforebegin',portrait(won?323:225,'resultDog'));
- title.insertAdjacentHTML('afterend','<div class="stars">'+starsText(stars)+'</div><div class="loot">'+boneIcon+' +'+roundBones+(bonus?' · Kunning ilk g‘alabasi +3':'')+' · '+(dayNumber()-journey.last>1?0:journey.days)+' kun</div><div class="note">Bugun '+(journey.last===dayNumber()?journey.today.length:0)+' ta so‘zni to‘g‘ri topdingiz.</div>');
+ title.insertAdjacentHTML('afterend','<div class="stars">'+starsText(stars)+'</div><div class="loot" id="gain">…</div><div class="note" id="gainNote">Bugun '+(journey.last===dayNumber()?journey.today.length:0)+' ta so‘zni to‘g‘ri topdingiz.</div>');
+ sendRound(won);
  $('panel').querySelector('.list').classList.add('resultList');
  if(wrongRound.size){
  $('back').insertAdjacentHTML('beforebegin','<button id="revise">Xatolarni mashq qilish</button>');
@@ -1825,28 +1896,12 @@ function sheet(title,body){
  if($('modal').open){$('panel').innerHTML=html;$('panel').scrollTop=0}else dialog(html);
  $('closePanel').onclick=()=>$('modal').close()
 }
-function wardrobe(message=''){
- sheet('Doggy liboslari','<div class="loot">'+boneIcon+journey.bones+' ta suyakcha · '+$('days').textContent+' kun ketma-ket</div><div class="suits" id="suits"></div><p class="note" id="tip" role="status">'+(message||'Suyakcha faqat g‘alaba uchun beriladi: Oson 1, O‘rta 2, Qiyin 3 ta. Xatosiz g‘alabaga yana 1 ta, kunning ilk g‘alabasiga yana 3 ta.')+'</p>');
- suits.forEach(([name,id,price],i)=>{
- const b=document.createElement('button'),owned=journey.owned.includes(i);
- b.setAttribute('aria-pressed',journey.suit===i);
- b.innerHTML=(i===3?portrait(id).replace('</span>',armor+'</span>'):portrait(id))+'<span>'+name+'</span><span class="cost">'+(journey.suit===i?'Kiyilgan':owned?'Kiyish':boneIcon+' '+price)+'</span>';
- b.onclick=()=>{
- if(!owned){
- if(journey.bones<price){$('tip').textContent='Yana '+(price-journey.bones)+' ta suyakcha kerak.';return}
- journey.bones-=price;journey.owned.push(i)
- }
- journey.suit=i;save();refreshDog();wardrobe(name+' tanlandi.')
- };
- $('suits').append(b)
- })
-}
 function routeMap(level=prefs.level){
  const game=prefs.game,book=lessons[level]||[],nodes=book.length?book.map((_,i)=>i+1):[0];
  const earned=nodes.reduce((sum,n)=>sum+(journey.stars[tripKey(level,n,game)]||0),0);
  sheet('Sarguzashtlar xaritasi','<div class="mapLevels" id="regions"></div><p class="note">'+myths[game]+' · '+titles[game]+' · '+earned+' / '+nodes.length*3+' ★</p><div class="route" id="route"></div><p class="note">G‘alaba uchun 1 yulduz, kamida 80% aniqlik uchun 2, xatosiz raund uchun 3 yulduz. Oson darajada ko‘pi bilan 2 yulduz. Har o‘yinning natijasi alohida saqlanadi.</p>');
  for(let i=0;i<5;i++){
- let b=document.createElement('button');b.textContent='HSK '+(i+1);b.className=i===level?'current':'';b.onclick=()=>routeMap(i);$('regions').append(b)
+ let b=document.createElement('button');b.textContent='HSK '+(i+1);const shut=i>=me2().lvl;if(shut)b.textContent='🔒 '+(i+1);b.className=(i===level?'current':'')+(shut?' shut':'');b.onclick=()=>shut?lockedSheet(i+1):routeMap(i);$('regions').append(b)
  }
  const height=nodes.length*69+28;
  const track=document.createElement('div');track.className='track';track.style.height=height+'px';
@@ -1896,40 +1951,176 @@ function drill(queue){
  }
  }
 }
-$('vault').onclick=$('closet').onclick=()=>wardrobe();
+$('vault').onclick=$('closet').onclick=()=>wardrobe();$('ranks').onclick=()=>ranking();
 $('dog').onclick=()=>{if(mode==='home')wardrobe()};
 $('atlas').onclick=()=>routeMap();$('errors').onclick=notebook;
+
+// Player, unlocks, shop. Points, bones and items live on the Zhuli server; without it only a round for fun is possible.
+let S=null,roundAt=0;
+const NOBODY={lvl:2,points:0,bones:0,owned:['s0'],worn:['s0'],items:[],all:false};
+function me2(){return S||NOBODY}
+const esc=t=>String(t??'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]);
+const API='https://rest-osbot.narzullayevumidjon976.workers.dev/dgame';
+let token=null;
+async function call(a,data={}){
+ try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,tok:token,...data}),signal:AbortSignal.timeout(15000)});return await res.json()}
+ catch{return {ok:false,err:'net'}}
+}
+const TROUBLE={net:'Internetga ulanib bo‘lmadi.',server:'Server javob bermadi. Birozdan keyin urinib ko‘ring.',no_access:'Bu amal sizga yopiq.',bad:'Bu amal bajarilmadi.'};
+const trouble=j=>j?.need==='login'?'Kirish muddati tugagan. O‘yinni qayta oching.':TROUBLE[j?.err]||TROUBLE.server;
+function take(state){
+ if(!state)return;S=state;
+ journey.bones=S.bones;journey.worn=S.worn;journey.suit=+(S.worn.find(x=>/^s\d$/.test(x))||'s0')[1];
+ save();if(mode==='home')settings();else refreshDog()
+}
+const total=n=>S?.all?'∞':n;
+// Locked levels
+function needs(){
+ const n=me2().next;if(!n)return '';
+ return '<div class="goal">Ball: <b>'+Math.min(me2().points,n.points)+' / '+n.points+'</b><progress value="'+me2().points+'" max="'+n.points+'"></progress></div><div class="goal">HSK '+(n.lvl-1)+' da yaxshi o‘tilgan bosqichlar: <b>'+Math.min(n.have,n.good)+' / '+n.good+'</b><progress value="'+n.have+'" max="'+n.good+'"></progress></div>'
+}
+function lockedSheet(l){
+ const n=me2().next;
+ if(n&&n.lvl<l)sheet('🔒 HSK '+l,portrait(225)+'<p class="note">Darajalar ketma-ket ochiladi. Avval HSK '+n.lvl+' ni oching.</p>'+needs()+'<button class="primary" id="ok">Tushunarli</button>');
+ else sheet('🔒 HSK '+l,portrait(225)+'<p class="note">Bu daraja bilim va mehnat bilan ochiladi. Ikkala shart to‘lishi kerak:</p>'+needs()+'<p class="note">Bosqich — bitta dars va bitta o‘yin. O‘rta yoki Qiyin darajada, kamida 80% aniqlik bilan yuting. Har xil dars va o‘yinlar alohida hisoblanadi. Ball har raunddan yig‘iladi, sarflanmaydi.</p><button class="primary" id="ok">O‘ynashga qaytish</button>');
+ $('ok').onclick=()=>$('modal').close()
+}
+// Result of a round
+async function sendRound(won){
+ const box=$('gain'),note=$('gainNote');
+ if(S?.all){box.textContent='👩‍🏫 Laoshi rejimi: ball hisoblanmaydi';return}
+ if(!S||!token){box.textContent='Ball hisoblanmadi';note.textContent='Internet bo‘lganda o‘ynasangiz, ball va suyakcha beriladi.';return}
+ const j=await call('round',{level:prefs.level+1,lesson:prefs.lesson,game:prefs.game,grade:prefs.grade,hits,tries:attempts,won});
+ take(j.state);if(!box.isConnected)return;
+ if(!j.ok){box.textContent=j.err==='fast'?'Juda tez — bu raund hisoblanmadi':'Ball hisoblanmadi';if(j.err!=='fast'&&j.err!=='locked')note.textContent=trouble(j);return}
+ box.innerHTML='+'+j.points+' ball &nbsp; '+boneIcon+'+'+j.bones;
+ const n=S.next;if(!j.points&&won)note.textContent='Bugungi eng ko‘p ball (3000) yig‘ildi. Ertaga davom eting!';
+ else if(n)note.textContent='HSK '+n.lvl+' gacha: '+Math.max(0,n.points-S.points)+' ball va '+Math.max(0,n.good-n.have)+' ta bosqich.';
+ const news=[];if(j.opened)news.push('🎉 HSK '+j.opened+' ochildi!');for(const id of j.won||[]){const it=S.items.find(x=>x.id===id);if(it)news.push('🏆 Yutuq: '+it.name)}
+ if(news.length){box.insertAdjacentHTML('afterend','<div class="bigWord" style="font-size:24px">'+news.map(esc).join('<br>')+'</div>');sound('win')}
+}
+// Shop
+const SLOTS=[['suit','Libos'],['head','Bosh'],['face','Yuz'],['neck','Bo‘yin'],['back','Orqa'],['aura','Muhit']];
+const HOW={medal:'Jami 10 ta bosqichni yaxshi o‘ting.',cloud:'Jami 30 ta bosqichni yaxshi o‘ting.',crown:'14 000 ball yig‘ing.'};
+let shopLoop=0;
+function wardrobe(slot='suit',pick=null,message=''){
+ cancelAnimationFrame(shopLoop);
+ if(!S){sheet('Do‘kon','<p class="note">Do‘kon internet bilan ishlaydi. Ulanib, o‘yinni qayta oching.</p>');return}
+ const list=S.items.filter(i=>i.slot===slot),slotOf=id=>S.items.find(i=>i.id===id)?.slot,mine=id=>S.owned.includes(id);
+ const wear=id=>[...S.worn.filter(x=>slotOf(x)!==slot),id],cur=list.find(i=>i.id===pick)||list.find(i=>S.worn.includes(i.id))||list[0];
+ const on=S.worn.includes(cur.id);
+ sheet('Doggy do‘koni','<div class="loot">'+boneIcon+total(S.bones)+' suyakcha · '+total(S.points)+' ball</div><div class="shopTabs">'+SLOTS.map(([k,n])=>'<button data-k="'+k+'" class="'+(k===slot?'current':'')+'">'+n+'</button>').join('')+'</div>'
+  +'<div class="fitting"><canvas id="mirror" aria-label="'+esc(cur.name)+'"></canvas><div><b>'+esc(cur.name)+'</b><p id="tip" role="status">'+esc(message||(on?'Doggy hozir shuni kiygan.':mine(cur.id)?'Bu sizniki.':cur.how==='gift'?'🎁 Buni faqat laoshi sovg‘a qiladi.':cur.how==='win'?'🏆 '+(HOW[cur.id]||'Yutib olinadi.'):'Yoqdimi? Suyakchaga oling.'))+'</p>'
+  +(on?(cur.id==='s0'?'':'<button id="act">Yechish</button>'):mine(cur.id)?'<button id="act" class="primary">Kiyish</button>':cur.how==='shop'?'<button id="act" class="primary"'+(S.bones<cur.price?' disabled':'')+'>'+(S.bones<cur.price?'Yana '+(cur.price-S.bones)+' ta suyakcha kerak':'Olish · 🦴 '+cur.price)+'</button>':'')+'</div></div>'
+  +(S.all?'<button id="gift">🎁 O‘quvchiga sovg‘a berish</button>':'')+'<div class="suits shop" id="suits"></div><p class="note">Suyakcha g‘alaba uchun: Oson 1, O‘rta 2, Qiyin 3. Xatosiz g‘alabaga yana 1, kunning ilk g‘alabasiga yana 3.</p>');
+ $('panel').querySelectorAll('.shopTabs button').forEach(b=>{b.onclick=()=>wardrobe(b.dataset.k)});
+ $('panel').querySelector('.shopTabs .current').scrollIntoView({block:'nearest',inline:'center'});
+ for(const i of list){
+  const b=document.createElement('button');b.className=mine(i.id)?'':'no';b.setAttribute('aria-pressed',i===cur);
+  b.innerHTML='<canvas></canvas><span>'+esc(i.name)+'</span><span class="cost">'+(S.worn.includes(i.id)?'Kiyilgan':mine(i.id)?'Sizniki':i.how==='gift'?'🎁 Sovg‘a':i.how==='win'?'🏆 Yutuq':boneIcon+i.price)+'</span>';
+  b.onclick=()=>wardrobe(slot,i.id);$('suits').append(b);fitting(b.firstChild,slot==='suit'?[i.id]:['s0',i.id],1.1)
+ }
+ const act=$('act'),state=(j,ok)=>{if(j.ok){if(j.state)take(j.state);else{S.worn=j.worn;take(S)}wardrobe(slot,cur.id,ok)}else{act.disabled=false;$('tip').textContent=trouble(j)}};
+ if(act)act.onclick=async()=>{
+  act.disabled=true;
+  if(!mine(cur.id)){const j=await call('buy',{item:cur.id});if(!j.ok)return state(j);take(j.state);sound('win')}
+  state(await call('wear',{items:on?S.worn.filter(x=>x!==cur.id).concat(slot==='suit'?'s0':[]):wear(cur.id)}),on?'Yechib qo‘yildi.':'Yarashdi!')
+ };
+ if($('gift'))$('gift').onclick=()=>giftSheet();
+ const mirror=$('mirror'),look=wear(cur.id);
+ (function draw(t){if(!mirror.isConnected||!$('modal').open)return;fitting(mirror,look,t/1000);shopLoop=requestAnimationFrame(draw)})(performance.now())
+}
+// Rating
+async function ranking(days=1){
+ sheet('Reyting','<div class="mapLevels"><button data-d="1" class="'+(days===1?'current':'')+'">Bugun</button><button data-d="7" class="'+(days===7?'current':'')+'">7 kun</button></div><div id="table"><p class="note">Yuklanmoqda…</p></div>'+(S?'<p class="note">Siz: <b>'+esc(S.name)+'</b><br>'+(S.all?'Laoshi: hamma daraja va buyumlar ochiq.':S.points+' ball · '+S.good+' ta bosqich yaxshi o‘tilgan')+'</p>'+(S.next?'<p class="note">HSK '+S.next.lvl+' gacha</p>'+needs():'')+(window.Telegram?.WebApp?.initData?'':'<button class="link" id="leave">Boshqa odam sifatida kirish</button>'):''));
+ $('panel').querySelectorAll('.mapLevels button').forEach(b=>{b.onclick=()=>ranking(+b.dataset.d)});if($('leave'))$('leave').onclick=()=>window.doggyLeave();
+ const box=$('table'),j=S?await call('top',{days}):{err:'net'};if(!box.isConnected)return;
+ if(!j.ok){box.innerHTML='<p class="note">'+trouble(j)+'</p>';return}
+ const rows=l=>l.length?'<div class="board">'+l.map((x,i)=>'<div class="rank'+(x.me?' me':'')+'"><i>'+(['🥇','🥈','🥉'][i]||i+1)+'</i><span>'+esc(x.n)+'</span><b>'+x.p+'</b></div>').join('')+'</div>':'<p class="note">Hali hech kim o‘ynamadi. Birinchi bo‘ling!</p>';
+ box.innerHTML=j.group?'<p class="note"><b>Guruhim</b></p>'+rows(j.group)+'<p class="note"><b>Hamma</b></p>'+rows(j.all):rows(j.all)
+}
+// Teacher gifts
+async function giftSheet(){
+ cancelAnimationFrame(shopLoop);sheet('🎁 Sovg‘a berish','<p class="note">Yuklanmoqda…</p>');
+ const j=await call('groups');if(!j.ok||!j.groups.length){sheet('🎁 Sovg‘a berish','<p class="note">'+(j.ok?'Sizga biriktirilgan guruh yo‘q.':trouble(j))+'</p>');return}
+ const items=S.items.filter(i=>i.id!=='s0').sort((a,b)=>(b.how==='gift')-(a.how==='gift'));
+ sheet('🎁 Sovg‘a berish','<label class="f">Guruh<select class="in" id="gg">'+j.groups.map((g,i)=>'<option value="'+i+'">'+esc(g.name)+'</option>').join('')+'</select></label><label class="f">Kimga<select class="in" id="gs"></select></label><label class="f">Nima<select class="in" id="gi">'+[10,25,50,100].map(n=>'<option value="b'+n+'">🦴 '+n+' ta suyakcha</option>').join('')+items.map(i=>'<option value="'+i.id+'">'+(i.how==='gift'?'🎁 ':i.how==='win'?'🏆 ':'')+esc(i.name)+(i.how==='gift'?' (faqat sovg‘a)':'')+'</option>').join('')+'</select></label><label class="f">Xabar (ixtiyoriy)<input class="in" id="gm" maxlength="160" placeholder="Barakalla! 加油！"></label><button class="primary" id="send">Yuborish</button><p class="note" id="tip" role="status">Botga ulangan o‘quvchiga xabar ham boradi.</p>');
+ const fill=()=>{const g=j.groups[+$('gg').value];$('gs').innerHTML='<option value="">Butun guruh ('+g.students.length+')</option>'+g.students.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+(x.pts?' · '+x.pts+' ball':'')+'</option>').join('')};
+ fill();$('gg').onchange=fill;
+ $('send').onclick=async()=>{
+  const v=$('gi').value,g=j.groups[+$('gg').value],sid=$('gs').value,btn=$('send');btn.disabled=true;
+  const q=await call('gift',{group:g.code,sid:sid||null,...(/^b\d+$/.test(v)?{bones:+v.slice(1)}:{item:v}),msg:$('gm').value});
+  btn.disabled=false;$('tip').textContent=!q.ok?trouble(q):q.n?'✅ '+q.n+' ta o‘quvchiga berildi.':'Bu buyum unda allaqachon bor.'
+ }
+}
+function showGifts(){
+ const g=S?.gifts||[];if(!g.length||mode!=='home')return;S.gifts=[];
+ sheet('🎁 Sizga sovg‘a!',portrait(323)+g.map(x=>{const it=S.items.find(i=>i.id===x.item);return '<div class="loot">'+(it?'🏮 '+esc(it.name):'🦴 +'+x.bones+' suyakcha')+'</div><p class="note">'+esc(x.from||'Laoshi')+(x.msg?': «'+esc(x.msg)+'»':'')+'</p>'}).join('')+'<button class="primary" id="ok">Do‘konni ochish</button>');
+ const it=g.map(x=>S.items.find(i=>i.id===x.item)).find(Boolean);$('ok').onclick=()=>it?wardrobe(it.slot,it.id):wardrobe();sound('win')
+}
 
 window.onresize=resize;settings();resize();requestAnimationFrame(frame)
 </script>
 <script>
-/* Kirish: o'quvchi Laoshi Zhuli kodi bilan. Kodni server tekshiradi (xato urinishlar cheklangan), kod bu yerda saqlanmaydi.
-   HSK Xotira yoki Kabinetdan ochilsa va u yerda kirilgan bo'lsa — kod so'ralmaydi. */
+/* Kirish. Kod so'ralmaydi:
+   1) Telegram bot ichida — Telegram imzosi (initData) bilan; 2) HSK Xotira yoki Kabinetdan — bir martalik chipta bilan; 3) keyin — shu qurilmadagi sessiya (30 kun). */
 (()=>{
- const API='https://rest-osbot.narzullayevumidjon976.workers.dev/code/check',HOME='https://darsliklar.github.io',K='doggy.auth',DAYS=30;
- const g=$('gate'),f=g.querySelector('form'),inp=$('gcode'),msg=$('gmsg'),btn=f.querySelector('button');
- const rest=()=>[...document.body.children].filter(e=>e!==g&&!/^(SCRIPT|STYLE)$/.test(e.tagName));
+ const HOME='https://darsliklar.github.io',ZL=HOME+'/laoshi-zhuli/',BOT='https://t.me/rest_osbot?start=doggy',K='doggy.sess';
+ const g=$('gate'),body=$('gbody'),rest=()=>[...document.body.children].filter(e=>e!==g&&!/^(SCRIPT|STYLE)$/.test(e.tagName));
  const lock=on=>{g.hidden=!on;rest().forEach(e=>{e.inert=on})};
- let a=null;try{a=JSON.parse(localStorage.getItem(K))}catch{}
- const age=a?Date.now()-a.at:NaN;
- function enter(name,lv){
-  const first=!a;a={n:String(name||'').slice(0,60),at:Date.now()};try{localStorage.setItem(K,JSON.stringify(a))}catch{}
-  if(first&&Number.isInteger(lv)&&levels[lv-1]){prefs.level=lv-1;prefs.lesson=0;save();settings()}
-  lock(false)
+ const init=()=>prefs.synced?null:{bones:journey.bones|0,owned:(journey.owned||[]).filter(Number.isInteger)};
+ try{localStorage.removeItem('doggy.auth');const a=JSON.parse(localStorage.getItem(K));if(a&&/^[0-9a-f]{64}$/.test(a.t)){token=a.t;S=a.s||null}}catch{}
+ const keep=()=>{try{localStorage.setItem(K,JSON.stringify({t:token,s:S&&{...S,gifts:[]}}))}catch{}};
+ const base=take;take=state=>{base(state);if(state)keep()};
+ function enter(j){token=j.tok||token;prefs.synced=1;const first=!S;take(j.state);if(first&&S.kind==='s'&&S.lvl>2&&!learned.size){prefs.level=S.lvl-1;prefs.lesson=0;settings()}lock(false);showGifts()}
+ const show=(html)=>{body.innerHTML=html;lock(true)};
+ const wait=()=>show('<p>Doggy yo‘lda…</p>');
+ function login(){
+  show('<p>O‘yin Telegram botimizda ochiladi. Kod kerak emas, bot sizni o‘zi taniydi.</p><a class="go" href="'+BOT+'">✈️ Telegram’da ochish</a><a class="go two" href="'+ZL+'hsk-xotira/#home">🎮 HSK Xotira orqali</a><small>HSK Xotira’da «Doggy o‘yinlari» kartasini bosing. Laoshilar Kabinetdan ham ochishi mumkin.</small>')
  }
- if(age>=0&&age<DAYS*864e5)lock(false);else{lock(true);if(!window.opener)inp.focus()}
- addEventListener('message',e=>{if(e.origin===HOME&&e.source===window.opener&&e.data&&e.data.t==='doggy-ok')enter(e.data.n,e.data.lv)});
- if(window.opener)try{window.opener.postMessage({t:'doggy-hi'},HOME)}catch{}
+ function failed(j,again){
+  if(S){lock(false);return}   // internet yo'q: avval kirgan odam mashq qilaveradi, ball hisoblanmaydi
+  show('<p>'+trouble(j)+'</p><button class="go" id="again">Qayta urinish</button>');$('again').onclick=again
+ }
+ async function telegram(){
+  wait();const w=window.Telegram?.WebApp,data=w?.initData||new URLSearchParams(hash).get('tgWebAppData')||'';
+  try{w?.ready();w?.expand();w?.disableVerticalSwipes?.();w?.setHeaderColor?.('#faf6f0')}catch{}
+  const j=await call('tg',{data,init:init()});
+  if(j.ok)return enter(j);
+  if(j.need==='sub'){
+   show('<p>O‘yin kanalimiz obunachilari uchun ochiq. Obuna bo‘ling va qaytib «Tekshirish»ni bosing.</p><a class="go" id="chan" href="'+esc(j.url)+'">📣 Kanalga obuna bo‘lish</a><button class="go two" id="again">✅ Tekshirish</button><small>O‘quvchimiz bo‘lsangiz, botga shaxsiy kodingizni bir marta yuboring. Shunda ballaringiz guruh reytingida ham ko‘rinadi.</small>');
+   $('chan').onclick=e=>{if(w?.openTelegramLink){e.preventDefault();w.openTelegramLink(j.url)}};$('again').onclick=telegram;return
+  }
+  if(j.need==='login'){show('<p>Telegram bu ochilishni tasdiqlamadi. O‘yinni yopib, botdagi tugmadan qayta oching.</p>');return}
+  failed(j,telegram)
+ }
+ async function resume(){
+  if(!token)return login();
+  if(S)lock(false);else wait();
+  const j=await call('state');if(j.ok)return enter(j);
+  if(j.need==='login'){token=null;S=null;try{localStorage.removeItem(K)}catch{}settings();return mode==='home'?login():null}
+  failed(j,resume)
+ }
+ window.doggyLeave=()=>{token=null;S=null;try{localStorage.removeItem(K)}catch{}$('modal').close();settings();login()};
  g.addEventListener('keydown',e=>e.stopPropagation());
  addEventListener('keydown',e=>{if(!g.hidden&&!g.contains(e.target))e.stopImmediatePropagation()},true);
- f.onsubmit=async e=>{
-  e.preventDefault();const code=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<4){msg.textContent='Kodni to‘liq yozing.';return}
-  btn.disabled=true;btn.textContent='Tekshirilmoqda…';msg.textContent='';let j=null;
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),signal:AbortSignal.timeout(12000)});j=await r.json()}catch{}
-  btn.disabled=false;btn.textContent='Kirish';
-  if(j&&j.ok){inp.value='';return enter(j.n)}
-  msg.textContent=!j?'Internetga ulanib bo‘lmadi. Qayta urinib ko‘ring.':j.blocked?'Juda ko‘p urinish. '+Math.max(1,Math.ceil((+j.wait||900)/60))+' daqiqadan keyin urinib ko‘ring.':'Kod noto‘g‘ri.'+(j.left!=null&&j.left<=3?' Yana '+j.left+' ta urinish qoldi.':'');
-  inp.select()
- };
+ const hash=location.hash.slice(1);
+ if(hash.includes('tgWebAppData=')){
+  wait();const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';let went=false;const go=()=>{if(!went){went=true;telegram()}};
+  s.onload=s.onerror=go;setTimeout(go,5000);document.head.append(s);return
+ }
+ let ticket=false,timer;
+ addEventListener('message',async e=>{
+  if(e.origin!==HOME||e.source!==window.opener||!e.data||!/^doggy-(ok|no)$/.test(e.data.t)||ticket||mode!=='home')return;
+  if(!/^[0-9a-f]{64}$/.test(e.data.k||'')){ticket=true;clearTimeout(timer);return resume()}
+  ticket=true;clearTimeout(timer);
+  const j=await call('ticket',{k:e.data.k,init:init()});if(j.ok){if(S)S=null;return enter(j)}
+  resume()
+ });
+ if(window.opener){
+  if(token&&S)lock(false);else wait();
+  try{window.opener.postMessage({t:'doggy-hi'},HOME)}catch{}
+  timer=setTimeout(()=>{if(!ticket)resume()},token?3000:9000)
+ }else resume()
 })();
 </script></html>
