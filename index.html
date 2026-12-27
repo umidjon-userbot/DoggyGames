@@ -1070,7 +1070,7 @@ window.onkeydown=e=>{
  }else if((e.key==='Enter'||e.key===' ')&&selected&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();fire(selected.x,selected.y)}
 };
 // Alternative myths use the same deck, review log and learning history.
-const myths=['后羿射日','女娲补天','愚公移山','精卫填海','画龙点睛','夸父追日','守株待兔','嫦娥奔月','鲤鱼跳龙门','盲人摸象'], captions=['Quyoshlarni uring','Rangli toshlarni juftlang','Tog‘dan yo‘l oching','Eshitib toping','Ajdarga ko‘z chizing','Quyoshni quvib yeting','To‘g‘ri quyonni tuting','Oy kekini ushlang','So‘zni yig‘ing','Ishqalab toping'];
+const myths=['后羿射日','女娲补天','愚公移山','精卫填海','画龙点睛','夸父追日','守株待兔','嫦娥奔月','鲤鱼跳龙门','盲人摸象'], captions=['Quyoshlarni uring','Rangli toshlarni juftlang','Tog‘dan yo‘l oching','Eshitib toping','Ajdarga ko‘z chizing','Quyoshni quvib yeting','To‘g‘ri quyonni tuting','Oy kulchasini ushlang','So‘zni yig‘ing','Ishqalab toping'];
 const rules=[
  '',
  'Doggy Nüvaga yordam beradi. U mos juftning toshini olib, bulutda uchib boradi va osmonni yamaydi. Chap va o‘ng ustundan mos juftni tanlang. Har to‘g‘ri juft yoriqning bir qismini yopadi.',
@@ -1079,7 +1079,7 @@ const rules=[
  'Rivoyatga ko‘ra, rassom Zhang Sengyou devorga ko‘zsiz ajdarlar chizgan. Ko‘zi chizilgan ajdarlar esa jonlanib, osmonga uchib ketgan. Ibora ma’nosi: asarga jon kiritadigan so‘nggi, eng muhim nuqta.</p><p>So‘zdagi yetishmagan ieroglifni toping. Har to‘g‘ri javob ajdarning bir qismini chizadi, o‘ninchisi ko‘zini ochadi.',
  'Rivoyatga ko‘ra, bahaybat Kuafu quyosh ortidan yugurgan va yo‘lda chanqab halok bo‘lgan. Uning hassasi shaftolizorga aylangan. Ibora ulkan niyat haqida ham, o‘z kuchini ortiqcha baholash haqida ham aytiladi.</p><p>Tarjima to‘g‘ri yoki noto‘g‘riligini tez aniqlang. 60 soniyada 15 ta to‘g‘ri javob bilan quyoshga yeting. Klaviaturada ← to‘g‘ri, → noto‘g‘ri.',
  'Rivoyatga ko‘ra, bir dehqon daraxt to‘nkasiga urilib o‘lgan quyonni topib olgan. Shundan keyin ishini tashlab, to‘nka yonida yana quyon kutgan. Ibora ma’nosi: mehnat qilmay, omad kutish.</p><p>Yuqoridagi tarjimaga mos so‘zni ko‘targan quyonni bosing. 60 soniyada 10 ta quyon tuting.',
- 'Rivoyatga ko‘ra, Chang’e o‘lmaslik iksirini ichib, oyga uchib ketgan. Kuz o‘rtasi bayramida oy keki yeyish odati ham oy bilan bog‘liq.</p><p>Doggy’ni barmoq, sichqoncha yoki ← → bilan suring va tarjimaga mos kekni savatga oling. 10 ta kek yig‘ing. O‘tib ketgan kek jonni olmaydi, xato kek oladi.',
+ 'Rivoyatga ko‘ra, Chang’e o‘lmaslik iksirini ichib, oyga uchib ketgan. Kuz o‘rtasi bayramida oy kulchasi yeyish odati ham oy bilan bog‘liq.</p><p>Doggy’ni barmoq, sichqoncha yoki ← → bilan suring va tarjimaga mos kulchani savatga oling. 10 ta kulcha yig‘ing. O‘tib ketgan kulcha jonni olmaydi, xato kulcha oladi.',
  'Rivoyatga ko‘ra, Ajdar darvozasidan sakrab o‘tgan sazan ajdarga aylanadi. Ibora ma’nosi: mehnat bilan katta muvaffaqiyatga erishish, masalan, muhim imtihondan o‘tish.</p><p>Ierogliflarni to‘g‘ri tartibda bosib, so‘z yig‘ing. Har so‘z sazanni bir pog‘ona yuqoriga olib chiqadi, jami 10 ta.',
  'Masalga ko‘ra, ko‘zi ojiz kishilar filni paypaslab, har biri o‘zi ushlagan qismni butun fil deb o‘ylagan. Ibora ma’nosi: bir qismga qarab, butun narsa haqida xulosa chiqarish.</p><p>Yopiq so‘zni ishqalab oching va ma’nosini toping. Qancha kam ochsangiz, shuncha ko‘p ball. Pinyin yoqilgan bo‘lsa, ochish imkoni tugagach ko‘rinadi.'
 ];
@@ -1477,7 +1477,7 @@ function chaseScene(preview){
  if(won)sparkles(sx-30,sy,(time-poseAt-.7)*1.1,gold,20)
 }
 // Arcade and hands-on rounds.
-const titles=['Quyoshlar','Rangli toshlar','Tog‘ yo‘li','Qush va dengiz','Ajdar ko‘zi','Quyosh ortidan','Quyon ovi','Oy keklari','Ajdar darvozasi','Paypasla va top'];
+const titles=['Quyoshlar','Rangli toshlar','Tog‘ yo‘li','Qush va dengiz','Ajdar ko‘zi','Quyosh ortidan','Quyon ovi','Oy kulchalari','Ajdar darvozasi','Paypasla va top'];
 const skills=['Ma’no → ieroglif','Juftlash','Ieroglif → ma’no','Tinglash','Yetishmagan ieroglif','To‘g‘ri yoki noto‘g‘ri','Tezkor tutish','Ushlab olish','So‘z yig‘ish','Qismidan tanish'];
 function picker(){
  sheet('O‘yinni tanlang','<div class="pickGames" id="pickGames"></div>');
@@ -1554,7 +1554,7 @@ function huntTap(i){
 let cakes=[],me={x:0,tx:0},spawnIn=0,sinceCake=0,lastLane=-1;
 function askMoon(){
  newQuestion();others=rivals(question,7);spawnIn=.25;sinceCake=1;cakes=cakes.filter(o=>o.gone);
- strip('Shu so‘zli oy kekini ushlang','Doggy’ni barmoq yoki ← → bilan suring')
+ strip('Shu so‘zli oy kulchasini ushlang','Doggy’ni barmoq yoki ← → bilan suring')
 }
 function moonSize(){
  const {top,bottom}=arena(),k=Math.min(short?.8:1.2,H*.00125,W*.0029),base=bottom-20*k;
@@ -1853,7 +1853,7 @@ function refreshDog(){
  $('badge').hidden=!n;$('badge').textContent=n;
  if(mode!=='home')return;
  clearTimeout(reaction);$('dog').className='';
- showDog(null,['加油！','一起补天！','一起加油！','一起填海！','一起画龙！','快跑！','抓兔子！','去月亮！','跳过去！','摸一摸！'][prefs.game],['Hou Yiga yordam beramiz!','Nüva bilan osmonni yamaymiz!','Yugong bilan yo‘l ochamiz!','Jingveyga yordam beramiz!','Ajdarga ko‘z chizamiz!','Quyoshga yetib olamiz!','Quyonni tutib olamiz!','Oy keklarini yig‘amiz!','Darvozadan sakraymiz!','Paypaslab topamiz!'][prefs.game])
+ showDog(null,['加油！','一起补天！','一起加油！','一起填海！','一起画龙！','快跑！','抓兔子！','去月亮！','跳过去！','摸一摸！'][prefs.game],['Hou Yiga yordam beramiz!','Nüva bilan osmonni yamaymiz!','Yugong bilan yo‘l ochamiz!','Jingveyga yordam beramiz!','Ajdarga ko‘z chizamiz!','Quyoshga yetib olamiz!','Quyonni tutib olamiz!','Oy kulchalarini yig‘amiz!','Darvozadan sakraymiz!','Paypaslab topamiz!'][prefs.game])
 }
 function enterJourney(){
  clearTimeout(reaction);roundBones=bonus=0;wrongRound.clear();$('dog').className='playing';showDog(null,'','')
