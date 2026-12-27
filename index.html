@@ -406,10 +406,11 @@ function speakAnswer(word){
  speechQueue.push(word.hanzi);
  if(!speakingWord)nextWord()
 }
-// Google's online Mandarin voice comes first, on phones too. The device voice is the fallback.
+// Google's online Mandarin voice is used on phones and in Telegram, where Chrome's own Google voice is missing.
 const googleVoice=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&ttsspeed=1&q='+encodeURIComponent(t);
+const googleSpare=t=>'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=zh-CN&q='+encodeURIComponent(t);
 const player=new Audio();player.preload='auto';
-let googleRest=0,playerReady=false;
+let googleRest=0,chromeRest=0,playerReady=false;
 function wakePlayer(){
  // iPhones only allow later sounds from an element first played by a tap
  if(playerReady||speakingWord)return;playerReady=true;
@@ -418,29 +419,33 @@ function wakePlayer(){
 function nextWord(){
  if(!speechQueue.length||prefs.mute){speechMix(false);return}
  const text=speechQueue.shift(),token={};speakingWord=token;selectVoices();speechMix(true);
- const steps=[];if(performance.now()>=googleRest)steps.push(online);
- if(synth&&window.SpeechSynthesisUtterance){steps.push(()=>device(0));if(voices[1])steps.push(()=>device(1))}
+ // Chrome's own Google Mandarin voice comes first, then Google online (two addresses), then the device voice.
+ const steps=[],speech=synth&&window.SpeechSynthesisUtterance,g=/google.*(普通话|CN)/i.test((voices[0]?.name||'')+(voices[0]?.lang||''))?1:0,now=performance.now();
+ if(speech&&g&&now>=chromeRest&&navigator.onLine!==false)steps.push(()=>device(0,true));
+ if(now>=googleRest)steps.push(()=>online(googleVoice),()=>online(googleSpare,true));
+ if(speech){steps.push(()=>device(g));if(!g&&voices[1])steps.push(()=>device(1))}
  function finish(failed){
  if(speakingWord!==token)return;
  clearTimeout(speechTimer);voiceStart=null;
  if(failed&&steps.length)return steps.shift()();
  speakingWord=null;if(failed)speechUnavailable();nextWord()
  }
- function online(){
+ function online(source,lastTry){
  let begun=false,left=false;
- const fail=()=>{if(speakingWord!==token||begun||left)return;left=true;player.onplaying=player.onended=player.onerror=null;player.pause();googleRest=performance.now()+30000;finish(true)};
+ const fail=()=>{if(speakingWord!==token||begun||left)return;left=true;player.onplaying=player.onended=player.onerror=null;player.pause();if(lastTry)googleRest=performance.now()+30000;finish(true)};
  player.onplaying=()=>{if(speakingWord!==token)return;begun=true;voiceStart=performance.now();clearTimeout(speechTimer);speechTimer=setTimeout(()=>finish(false),9000)};
  player.onended=()=>finish(false);player.onerror=()=>begun?finish(false):fail();
- speechTimer=setTimeout(fail,4000);
- player.src=googleVoice(text);player.playbackRate=1;
+ speechTimer=setTimeout(fail,3500);
+ player.src=source(text);player.playbackRate=1;
  const p=player.play();if(p)p.catch(fail)
  }
- function device(index){
+ function device(index,quick){
  const line=new SpeechSynthesisUtterance(text),voice=voices[index];
  if(voice)line.voice=voice;
  line.lang=voice?.lang||'zh-CN';line.rate=.9;line.pitch=1;line.volume=1;
- let over=false;const end=bad=>{if(over)return;over=true;finish(bad)};
- line.onstart=()=>{if(speakingWord===token)voiceStart=performance.now()};
+ let over=false,begun=false;const end=bad=>{if(over)return;over=true;if(bad&&quick&&!begun&&speakingWord===token)chromeRest=performance.now()+30000;finish(bad&&!begun)};
+ if(quick)setTimeout(()=>{if(!begun&&!over&&speakingWord===token){synth.cancel();end(true)}},2500);
+ line.onstart=()=>{begun=true;if(speakingWord===token)voiceStart=performance.now()};
  line.onend=()=>end(false);line.onerror=()=>end(true);
  speechTimer=setTimeout(()=>{if(speakingWord===token&&!over){over=true;synth.cancel();finish(true)}},5500+text.length*400);
  try{synth.speak(line)}catch{end(true)}
