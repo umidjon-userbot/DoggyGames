@@ -1961,7 +1961,7 @@ $('dog').onclick=()=>{if(mode==='home')wardrobe()};
 $('atlas').onclick=()=>routeMap();$('errors').onclick=notebook;
 
 // Player, unlocks, shop. Points, bones and items live on the Zhuli server; without it only a round for fun is possible.
-let S=null,roundAt=0;
+let S=null,roundAt=0,tgGame=null; // tgGame: this window was opened from a Telegram game message, so records go to that chat
 const NOBODY={lvl:2,points:0,bones:0,owned:['s0'],worn:['s0'],items:[],all:false};
 function me2(){return S||NOBODY}
 const esc=t=>String(t??'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]);
@@ -1993,9 +1993,9 @@ function lockedSheet(l){
 // Result of a round
 async function sendRound(won){
  const box=$('gain'),note=$('gainNote');
- if(S?.all){box.textContent='👩‍🏫 Laoshi rejimi: ball hisoblanmaydi';return}
+ if(S?.all){box.textContent='👩‍🏫 Laoshi rejimi: ball hisoblanmaydi';if(tgGame)call('round',{level:prefs.level+1,lesson:prefs.lesson,game:prefs.game,grade:prefs.grade,hits,tries:attempts,won,score,gs:tgGame});return}
  if(!S||!token){box.textContent='Ball hisoblanmadi';note.textContent='Internet bo‘lganda o‘ynasangiz, ball va suyakcha beriladi.';return}
- const j=await call('round',{level:prefs.level+1,lesson:prefs.lesson,game:prefs.game,grade:prefs.grade,hits,tries:attempts,won});
+ const j=await call('round',{level:prefs.level+1,lesson:prefs.lesson,game:prefs.game,grade:prefs.grade,hits,tries:attempts,won,...(tgGame?{score,gs:tgGame}:{})});
  take(j.state);if(!box.isConnected)return;
  if(!j.ok){box.textContent=j.err==='fast'?'Juda tez — bu raund hisoblanmadi':'Ball hisoblanmadi';if(j.err!=='fast'&&j.err!=='locked')note.textContent=trouble(j);return}
  box.innerHTML='+'+j.points+' ball &nbsp; '+boneIcon+'+'+j.bones;
@@ -2090,8 +2090,8 @@ window.onresize=resize;settings();resize();requestAnimationFrame(frame)
  async function telegram(){
   wait();const w=window.Telegram?.WebApp,data=w?.initData||new URLSearchParams(hash).get('tgWebAppData')||'';
   try{w?.ready();w?.expand();w?.disableVerticalSwipes?.();w?.setHeaderColor?.('#faf6f0')}catch{}
-  const j=await call('tg',{data,init:init()});
-  if(j.ok)return enter(j);
+  const j=await (game?call('game',{g:game,init:init()}):call('tg',{data,init:init()}));
+  if(j.ok){if(j.gs){tgGame=j.gs;try{sessionStorage.setItem('doggy.gs',j.gs)}catch{}}return enter(j)}
   if(j.need==='sub'){
    show('<p>O‘yin kanalimiz obunachilari uchun ochiq. Obuna bo‘ling va qaytib «Tekshirish»ni bosing.</p><a class="go" id="chan" href="'+esc(j.url)+'">📣 Kanalga obuna bo‘lish</a><button class="go two" id="again">✅ Tekshirish</button><small>O‘quvchimiz bo‘lsangiz, botga shaxsiy kodingizni bir marta yuboring. Shunda ballaringiz guruh reytingida ham ko‘rinadi.</small>');
    $('chan').onclick=e=>{if(w?.openTelegramLink){e.preventDefault();w.openTelegramLink(j.url)}};$('again').onclick=telegram;return
@@ -2109,7 +2109,9 @@ window.onresize=resize;settings();resize();requestAnimationFrame(frame)
  window.doggyLeave=()=>{token=null;S=null;try{localStorage.removeItem(K)}catch{}$('modal').close();settings();login()};
  g.addEventListener('keydown',e=>e.stopPropagation());
  addEventListener('keydown',e=>{if(!g.hidden&&!g.contains(e.target))e.stopImmediatePropagation()},true);
- const hash=location.hash.slice(1);
+ const hash=location.hash.slice(1),game=new URLSearchParams(location.search).get('g');
+ if(game){try{history.replaceState(null,'',location.pathname+location.hash)}catch{}return telegram()}
+ try{tgGame=sessionStorage.getItem('doggy.gs')}catch{}
  if(hash.includes('tgWebAppData=')){
   wait();const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';let went=false;const go=()=>{if(!went){went=true;telegram()}};
   s.onload=s.onerror=go;setTimeout(go,5000);document.head.append(s);return
