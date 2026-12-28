@@ -35,6 +35,7 @@
  #panel select.in,#panel input.in{width:100%;min-height:46px;border:1px solid #876e4980;border-radius:11px;background:#fff;color:#302923;font-size:16px;padding:0 10px;margin:4px 0 8px}
  #panel label.f{display:block;text-align:left;font-size:13px;color:#705b46}
  #panel .link{background:none;border:0;min-height:36px;font-size:13px;color:#705b46;text-decoration:underline}
+ #panel #next{height:auto;min-height:60px;margin:10px 0 4px;padding:8px 12px;line-height:1.2}#panel #next+.roundScope{margin-top:16px}#panel #next small{display:block;font-size:12.5px;font-weight:500;opacity:.9;margin-bottom:3px}
  #panel canvas{position:static;display:block;inset:auto}
  #dock .rankIcon{stroke-width:1.7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1999,10 +2000,34 @@ async function sendRound(won){
  take(j.state);if(!box.isConnected)return;
  if(!j.ok){box.textContent=j.err==='fast'?'Juda tez — bu raund hisoblanmadi':'Ball hisoblanmadi';if(j.err!=='fast'&&j.err!=='locked')note.textContent=trouble(j);return}
  box.innerHTML='+'+j.points+' ball &nbsp; '+boneIcon+'+'+j.bones;
- const n=S.next;if(!j.points&&won)note.textContent='Bugungi eng ko‘p ball (3000) yig‘ildi. Ertaga davom eting!';
- else if(n)note.textContent='HSK '+n.lvl+' gacha: '+Math.max(0,n.points-S.points)+' ball va '+Math.max(0,n.good-n.have)+' ta bosqich.';
+ const n=S.next,left=n?Math.max(0,n.good-n.have):0,need=n?Math.max(0,n.points-S.points):0;
+ const text=[];
+ if(!j.points&&won)text.push('Bugungi eng ko‘p ball (3000) yig‘ildi. Bosqichlar baribir hisoblanadi.');
+ else if(j.pct<100)text.push('Bu bosqichni bugun '+j.rep+'-marta yutdingiz, shuning uchun ballning '+j.pct+'% i berildi.');
+ if(won&&prefs.grade&&hits/Math.max(1,attempts)<.8)text.push('Bosqich hisoblanishi uchun kamida 80% aniqlik kerak.');
+ if(n&&(left||need))text.push('HSK '+n.lvl+' gacha '+[left&&'HSK '+(n.lvl-1)+' da yana '+left+' ta bosqich',need&&need+' ball'].filter(Boolean).join(' va ')+' qoldi.');
+ if(text.length)note.textContent=text.join(' ');
+ if(won)offerNext(note);
  const news=[];if(j.opened)news.push('🎉 HSK '+j.opened+' ochildi!');for(const id of j.won||[]){const it=S.items.find(x=>x.id===id);if(it)news.push('🏆 Yutuq: '+it.name)}
  if(news.length){box.insertAdjacentHTML('afterend','<div class="bigWord" style="font-size:24px">'+news.map(esc).join('<br>')+'</div>');sound('win')}
+}
+// The next stage to try. A stage is one lesson in one game; it counts from the middle difficulty up, with 80% accuracy.
+function nextStage(){
+ const now=prefs.level+1,good=l=>new Set(S.stages?.[l]||[]);
+ if(!prefs.grade&&!good(now).has(prefs.lesson*10+prefs.game))return {level:now,lesson:prefs.lesson,game:prefs.game,grade:1};
+ // Higher levels open with stages of the last open level, so after five good stages below it we lead there.
+ const level=now<S.lvl&&good(now).size>=5?S.lvl:now,done=good(level),count=(lessons[level-1]||[]).length,first=Math.min(prefs.lesson,count);
+ const order=[first];for(let i=1;i<=count;i++){const l=(first+i-1)%count+1;if(!order.includes(l))order.push(l)}
+ if(!order.includes(0))order.push(0);
+ for(const lesson of order)for(let i=1;i<=10;i++){const game=(prefs.game+i)%10;if(!done.has(lesson*10+game)&&!(level===now&&lesson===prefs.lesson&&game===prefs.game))return {level,lesson,game}}
+ return null
+}
+function offerNext(after){
+ const n=nextStage();if(!n)return;
+ const same=n.grade!==undefined,where=(n.level!==prefs.level+1?'HSK '+n.level+' · ':'')+(n.lesson!==prefs.lesson?(n.lesson?n.lesson+'-dars':'Barcha so‘zlar')+' · ':'');
+ after.insertAdjacentHTML('afterend','<button class="primary" id="next"><span><small>'+(same?'Bosqich hisoblanishi uchun':'Keyingi bosqich')+'</small>'+(same?'O‘rta darajada o‘ynang':esc(where+titles[n.game]))+'</span></button>');
+ $('again')?.classList.remove('primary');
+ $('next').onclick=()=>{prefs.level=n.level-1;prefs.lesson=n.lesson;prefs.game=n.game;if(same)prefs.grade=1;save();$('modal').close();settings();launch()}
 }
 // Shop
 const SLOTS=[['suit','Libos'],['head','Bosh'],['face','Yuz'],['neck','Bo‘yin'],['back','Orqa'],['aura','Muhit']];
